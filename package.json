@@ -1,0 +1,22 @@
+{
+  "name": "offline-sync-kit",
+  "version": "0.1.0",
+  "description": "Motor de sincronización offline-first sin dependencias: reloj lógico híbrido, cola de salida con reintentos y fusión campo a campo.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Andrés David Morales Castro",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "demo": "vite --open /demo/"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.10",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.1.10"
+  }
+}

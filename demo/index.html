@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>offline-sync-kit — dos dispositivos, una verdad</title>
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <header class="head">
+      <h1>offline-sync-kit</h1>
+      <p>
+        Dos dispositivos editan la misma ficha. Apaga la red de uno, cambia cosas en los dos y
+        vuelve a conectarlos: nada se pierde y ambos terminan igual.
+      </p>
+    </header>
+
+    <main class="board">
+      <section class="device" data-device="a">
+        <header class="device__head">
+          <h2>Móvil del vendedor</h2>
+          <label class="switch">
+            <input type="checkbox" data-role="online" checked />
+            <span data-role="online-label">En línea</span>
+          </label>
+        </header>
+
+        <form class="form" data-role="form">
+          <label>
+            Tienda
+            <input type="text" name="nombre" placeholder="Tienda El Sol" />
+          </label>
+          <label>
+            Teléfono
+            <input type="text" name="telefono" placeholder="300 111 2233" />
+          </label>
+          <label>
+            Estado
+            <select name="estado">
+              <option value="">—</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="visitado">Visitado</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary">Guardar en el dispositivo</button>
+        </form>
+
+        <div class="state">
+          <p class="state__row">
+            <span>Pendientes por subir</span>
+            <strong data-role="pending">0</strong>
+          </p>
+          <pre data-role="doc">—</pre>
+          <button type="button" class="btn" data-role="sync">Sincronizar</button>
+          <p class="log" data-role="log"></p>
+        </div>
+      </section>
+
+      <section class="device" data-device="b">
+        <header class="device__head">
+          <h2>Web del supervisor</h2>
+          <label class="switch">
+            <input type="checkbox" data-role="online" checked />
+            <span data-role="online-label">En línea</span>
+          </label>
+        </header>
+
+        <form class="form" data-role="form">
+          <label>
+            Tienda
+            <input type="text" name="nombre" placeholder="Tienda El Sol" />
+          </label>
+          <label>
+            Dirección
+            <input type="text" name="direccion" placeholder="Cra 7 #12-34" />
+          </label>
+          <label>
+            Estado
+            <select name="estado">
+              <option value="">—</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="visitado">Visitado</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary">Guardar en el dispositivo</button>
+        </form>
+
+        <div class="state">
+          <p class="state__row">
+            <span>Pendientes por subir</span>
+            <strong data-role="pending">0</strong>
+          </p>
+          <pre data-role="doc">—</pre>
+          <button type="button" class="btn" data-role="sync">Sincronizar</button>
+          <p class="log" data-role="log"></p>
+        </div>
+      </section>
+
+      <section class="device device--server">
+        <header class="device__head">
+          <h2>Servidor</h2>
+        </header>
+        <pre data-role="server">—</pre>
+        <button type="button" class="btn" data-role="sync-all">Sincronizar los dos</button>
+        <button type="button" class="btn btn--quiet" data-role="reset">Reiniciar</button>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        Prueba a: apagar la red del móvil, cambiar el teléfono ahí y la dirección en la web, y
+        volver a conectar. Los dos campos sobreviven.
+      </p>
+    </footer>
+
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>
